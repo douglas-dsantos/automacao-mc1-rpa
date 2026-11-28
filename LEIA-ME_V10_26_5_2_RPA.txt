@@ -1,0 +1,27 @@
+AUTOMACAO MC1 - RPA — V10.26.5.2
+CustomTkinter + copia temporaria de planilha + impressao GDI
+
+ALTERACOES DESTA ATUALIZACAO
+1. Titulo da janela principal: "Automacao MC1 - RPA".
+2. Suporte opcional a imagem de fundo (assets/Fundo_RPA.png) e icone (assets/Icone_RPA.ico), mantidos fora do repositorio publico/versionado.
+3. Painel de configuracao rolavel a esquerda com controles CustomTkinter, credenciais protegidas via Windows DPAPI, perfil persistente dedicado do navegador e fluxo Excel/MC1.
+4. A automacao trabalha em copia temporaria da planilha selecionada, mantendo sua extensao e removendo a copia ao encerrar, depois do fechamento do Excel.
+
+COMO COMPILAR
+1. Copie config_automacao.example.json para config_automacao.json e preencha url_sistema, dominio_mc1 e unidade_mc1.
+2. Salve e feche a planilha original no Excel.
+3. Execute CRIAR_EXE_MC1_V10_26_5_2_RPA.bat.
+4. O EXE sera criado em dist\AutomacaoMC1_RPA\AutomacaoMC1_RPA.exe.
+5. Mantenha a pasta dist\AutomacaoMC1_RPA inteira, inclusive _internal.
+
+ARQUIVOS DE IMAGEM OPCIONAIS
+- assets\Fundo_RPA.png: imagem de fundo opcional do painel direito.
+- assets\Icone_RPA.ico: icone opcional da janela e do executavel.
+
+IMPORTANTE
+- O EXE e os recursos internos devem permanecer juntos na pasta dist gerada.
+- Se Windows/PC for encerrado a forca ou o Excel mantiver uma copia bloqueada, um arquivo com "__AUTOMACAO_TEMP_" pode permanecer na mesma pasta da planilha. Feche o Excel e exclua somente a copia temporaria que tiver esse marcador.
+- O perfil persistente do navegador e exclusivo da automacao; nao usa diretamente o perfil pessoal normal do Chrome/Edge.
+
+VALIDACAO
+Foi validada a sintaxe Python e a integridade do pacote e recursos. Foi conferido que os paths exigidos pelo compilador existem. A compilacao com PyInstaller, o Excel COM, as macros, o MC1 e a impressora fisica ainda precisam ser testados no Windows real. Recomenda-se um primeiro teste com um unico veiculo.

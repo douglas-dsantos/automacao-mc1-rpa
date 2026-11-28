@@ -1,0 +1,27 @@
+ANÁLISE INICIAL DA PLANILHA PARA O FLUXO RPA
+
+Arquivo analisado: <PLANILHA_BASE_EXEMPLO>.xlsb
+
+Estrutura observada no arquivo anexado:
+- 58 abas de planilha.
+- Projeto VBA embutido em xl/vbaProject.bin (aprox. 528 KB).
+- Várias tabelas estruturadas, tabelas dinâmicas, caches e slicers, que tornam inadequado regravar o XLSB por bibliotecas genéricas se o objetivo é preservar macros.
+
+Dependências confirmadas do fluxo atual:
+1. BASE IMP. — a automação lê CANAL, V2 e PLACA para organizar os veículos.
+2. ESPELHO NFS — formulário/modelo e alvo do macro de impressão de espelhos.
+3. RELATÓRIO NFS — hospeda a tabela estruturada TB_NFS.
+4. ROTEIRO ASE — hospeda a tabela estruturada TB_ROTEIRO_ASE.
+5. MACROS — citada pelo código VBA associado ao fluxo de espelhos.
+
+A fórmula fornecida no ESPELHO NFS referencia explicitamente:
+- TB_NFS[VEICULO]
+- TB_NFS[V2]
+- TB_ROTEIRO_ASE[Nº do Veículo]
+- TB_ROTEIRO_ASE[Placa Integrada]
+
+O macro identificado pelo código Python é BT_MENU_IMPRIMIR_ESPELHO_ROTA. A documentação da automação atual diz para não consultar CONTAGEM CESTOS ROTAS no fluxo de espelhos; o arquivo também contém macros legadas que fazem referência a essa e a outras abas.
+
+A ferramenta que acompanha este pacote cria uma nova cópia XLSB pelo Excel instalado no Windows, mantém as cinco abas-base e calcula dependências diretas de fórmulas/tabelas nas abas essenciais antes de remover as demais. A lista final de retenção é escrita em RELATORIO_ENXUGAMENTO_RPA_*.txt.
+
+IMPORTANTE: não foi gerada aqui uma cópia XLSB já reduzida, pois é necessário que o Excel do Windows faça a edição e salve novamente o projeto VBA sem conversão de formato. O pacote é o utilitário para produzir essa cópia mantendo o original intacto. As rotinas antigas que dependam de abas removidas não fazem parte do escopo da cópia RPA.

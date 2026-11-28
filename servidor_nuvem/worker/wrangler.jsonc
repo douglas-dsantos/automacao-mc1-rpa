@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Defina o nome e URL do seu Cloudflare Worker em producao.
+  "name": "rpa-supervisor-nuvem",
+  "main": "src/index.js",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true,
+  "observability": { "enabled": true },
+
+  // Workers AI (GLM-4.7-Flash no plano gratuito: 10.000 Neurons/dia)
+  "ai": { "binding": "AI" },
+
+  // KV para guardar incidentes e aprovacoes (o deploy_worker.ps1 preenche o id)
+  "kv_namespaces": [
+    { "binding": "INCIDENTES_KV", "id": "PREENCHER_KV_ID" }
+  ]
+
+  // Secrets obrigatorios em producao (use: npx wrangler secret put NOME):
+  //   OTA_AUTH_SECRET, GEMINI_API_KEY, RESEND_API_KEY
+  // Opcionais: EMAIL_DESTINO, EMAIL_REMETENTE
+}
+

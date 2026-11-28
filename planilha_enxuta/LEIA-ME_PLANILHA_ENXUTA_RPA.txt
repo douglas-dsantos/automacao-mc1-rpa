@@ -1,0 +1,42 @@
+﻿AUTOMACAO MC1 RPA — CRIAR PLANILHA ENXUTA PARA RPA
+
+O QUE FAZ
+- Usa o Microsoft Excel instalado no Windows para criar uma cópia .XLSB nova.
+- Não salva nem altera a planilha original.
+- Preserva o projeto VBA, módulos e UserForms que estão incorporados na cópia.
+- Mantém as abas que o fluxo RPA usa diretamente e identifica dependências de fórmulas/tabelas nas abas essenciais.
+- Verifica explicitamente as tabelas TB_NFS e TB_ROTEIRO_ASE antes de remover abas.
+- Gera um relatório com as abas mantidas/removidas e a redução real do tamanho.
+
+DEPENDÊNCIAS CONFIRMADAS NO ARQUIVO ENVIADO
+- BASE IMP. — entrada de CANAL, V2 e PLACA lida pela automação.
+- ESPELHO NFS — modelo e macro de impressão.
+- ROTEIRO ASE — hospeda TB_ROTEIRO_ASE, referenciada pela fórmula no ESPELHO NFS.
+- RELATÓRIO NFS — hospeda TB_NFS, referenciada pela fórmula no ESPELHO NFS.
+- MACROS — planilha auxiliar referenciada pelo macro de impressão de rotas.
+
+A fórmula fornecida usa explicitamente TB_NFS[VEICULO], TB_NFS[V2], TB_ROTEIRO_ASE[Nº do Veículo] e TB_ROTEIRO_ASE[Placa Integrada]. Por isso, as duas tabelas e suas folhas são preservadas.
+
+COMO EXECUTAR
+1. Feche a planilha original em todas as janelas do Excel.
+2. Extraia este pacote para uma pasta local.
+3. Dê duplo clique em CRIAR_PLANILHA_ENXUTA_RPA.bat.
+4. Na janela do Excel, selecione o arquivo .xlsb original.
+5. Aguarde a conclusão. A ferramenta criará um novo arquivo com sufixo _ENXUTA_RPA_data_hora.xlsb na mesma pasta do original.
+6. Consulte RELATORIO_ENXUGAMENTO_RPA_data_hora.txt para ver exatamente o que foi mantido e removido.
+7. Teste primeiro um único veículo: imprimir o espelho via RPA, conferir as fórmulas do ESPELHO NFS e testar o caminho SEM PLACA.
+
+AVISOS
+- É necessário Microsoft Excel instalado no Windows.
+- A ferramenta abre e salva a cópia no formato .xlsb; não usa conversores externos que possam remover macros.
+- O projeto VBA e os UserForms permanecem incorporados. Porém, macros legadas de outras funções podem continuar no projeto e não funcionar se dependerem de abas removidas. A cópia enxuta é focada no fluxo RPA de impressão de espelhos; mantenha o original para as demais rotinas.
+- O fluxo atual da automação informa que não deve consultar CONTAGEM CESTOS ROTAS; ela não é mantida apenas por ser citada por macros legadas.
+- Se a ferramenta encontrar a estrutura da pasta protegida ou uma dependência obrigatória ausente, ela aborta sem alterar o original.
+- Esta ferramenta foi inspecionada estaticamente aqui, mas o Excel COM/VBA precisa ser testado no Windows real.
+
+
+CORRECAO DE COMPATIBILIDADE DO POWERSHELL
+- O script PowerShell foi salvo em UTF-8 com BOM, formato reconhecido pelo Windows PowerShell 5.1.
+- Isso evita que caracteres acentuados e travessoes sejam interpretados como caracteres de aspas, provocando erros de parser.
+- Execute o arquivo .BAT incluído no pacote; ele chama o PowerShell com -NoProfile, -ExecutionPolicy Bypass e -STA.
+- O script ainda precisa ser executado no Windows com Excel instalado para validar o processo real de redução.

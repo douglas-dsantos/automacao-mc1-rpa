@@ -1,0 +1,40 @@
+name: CI — Automacao MC1 RPA
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+jobs:
+  python-syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check Python syntax across modules
+        run: |
+          python -m py_compile \
+            AutomacaoMC1_V10_26_5_2_RPA.py \
+            ia_supervisor.py \
+            hotpatch_engine.py \
+            supervisor_externo.py \
+            preparar_pasta_ia.py \
+            test_automacao_full_check.py \
+            servidor_nuvem/server.py
+
+  worker-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Run Cloudflare Worker syntax & unit tests
+        run: |
+          cd servidor_nuvem/worker
+          node --check src/index.js test_local.mjs
+          node test_local.mjs

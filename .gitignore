@@ -1,0 +1,40 @@
+# Python & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+build/
+dist/
+_internal/
+.build_venv*/
+.venv/
+venv/
+*.exe
+*.zip
+*.bak*
+
+# Configuracoes locais e credenciais (NAO versionar)
+config_automacao.json
+*.key
+*.pem
+*.der
+.env
+.env.*
+.dev.vars
+
+# Planilhas operacionais, PDFs, logs, perfis e imagens proprietarias
+*.xlsx
+*.xlsm
+*.xlsb
+*.csv
+*.pdf
+*.png
+*.jpg
+*.ico
+RELATORIOS/
+PerfisNavegador/
+IA/
+*.log
+
+# Node / Cloudflare Worker
+servidor_nuvem/worker/node_modules/
+servidor_nuvem/worker/.wrangler/

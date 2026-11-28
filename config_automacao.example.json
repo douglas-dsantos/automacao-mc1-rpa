@@ -1,0 +1,31 @@
+{
+  "url_sistema": "",
+  "dominio_mc1": "",
+  "unidade_mc1": "",
+  "worker_auth_secret": "",
+  "usar_ia_local_pasta_ia": true,
+  "ollama_model": "qwen2.5-coder:3b",
+  "ollama_keep_alive": "1m",
+  "provedor_ia": "servidor_central",
+  "copilot_endpoint": "",
+  "copilot_api_key": "",
+  "copilot_deployment": "gpt-4o",
+  "copilot_api_version": "2024-08-01-preview",
+  "lembrar_credenciais": false,
+  "area_virtual": false,
+  "data_entrega": null,
+  "gemini_api_key": "",
+  "email_notificacao": {
+    "ativo": false,
+    "destinatario": "",
+    "remetente": "onboarding@resend.dev",
+    "senha_app": "",
+    "servidor_smtp": "smtp.gmail.com",
+    "porta_smtp": 465,
+    "resend_api_key": ""
+  },
+  "url_servidor_nuvem": "",
+  "aprovacao_remota_ativa": true,
+  "impressao_modo_escala": "tamanho_real",
+  "impressao_dpi": 600
+}
